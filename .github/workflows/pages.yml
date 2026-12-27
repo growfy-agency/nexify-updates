@@ -2,9 +2,8 @@ name: Publish update files
 
 # Each release is one app version, tagged <app>-<version code>, such as chatbubble-38, with one APK.
 # The two newest versions of each app are served, so a phone already downloading the older one can finish.
+# Started by Publish Update in Android Studio, or by hand with "Run workflow".
 on:
-  release:
-    types: [published]
   workflow_dispatch:
 
 permissions:
