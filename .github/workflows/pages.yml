@@ -34,6 +34,8 @@ jobs:
           gh release list --limit 200 --exclude-drafts --exclude-pre-releases --json tagName --jq '.[].tagName' > all.txt
           grep -E '^[a-z0-9_]+-[0-9]+$' all.txt | sort -t- -k1,1 -k2,2nr | awk -F- '
             ++n[$1] <= 2 { print; next } { first[$1] = $0 } END { for (a in first) print first[a] }' > tags.txt || true
+          # The version named in the Play Protect appeal stays served too. Last, so it never counts as the newest.
+          if grep -qx chatbubble-43 all.txt && ! grep -qx chatbubble-43 tags.txt; then echo chatbubble-43 >> tags.txt; fi
           while read -r tag; do
             gh release download "$tag" --pattern '*.apk' --dir site < /dev/null
           done < tags.txt
